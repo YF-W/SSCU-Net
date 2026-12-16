@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated paper."
+title: "SSCU-Net"
+type: software
+authors:
+  - family-names: "Wang"
+    given-names: "Yuefei"
+  - family-names: "Xu"
+    given-names: "Yuquan"
+  - family-names: "Yu"
+    given-names: "Xi"
+  - family-names: "Feng"
+    given-names: "Ronghui"
+preferred-citation:
+  type: article
+  title: "Flattened and simplified SSCU-Net: exploring the convolution potential for medical image segmentation"
+  authors:
+    - family-names: "Wang"
+      given-names: "Yuefei"
+    - family-names: "Xu"
+      given-names: "Yuquan"
+    - family-names: "Yu"
+      given-names: "Xi"
+    - family-names: "Feng"
+      given-names: "Ronghui"
+  journal: "The Journal of Supercomputing"
+  volume: "80"
+  issue: "16"
+  year: 2024
+  start: 23471
+  end: 23518
+  doi: "10.1007/s11227-024-06357-6"
