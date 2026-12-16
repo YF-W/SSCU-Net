@@ -2,7 +2,11 @@
 
 # SSCU-Net
 
-**Official implementation of “Flattened and simplified SSCU-Net: exploring the convolution potential for medical image segmentation.”**
+**Flattened and simplified SSCU-Net: exploring the convolution potential for medical image segmentation**
+
+Yuefei Wang, Yuquan Xu, Xi Yu, Ronghui Feng
+
+*The Journal of Supercomputing*, 2024
 
 [![Paper](https://img.shields.io/badge/Paper-0969DA?style=flat-square&logo=doi&logoColor=white)](https://doi.org/10.1007/s11227-024-06357-6)
 [![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
@@ -13,53 +17,59 @@
 
 ## Overview
 
-SSCU-Net (Shallow Super Convolution U-shaped Net) is a lightweight network for medical image segmentation built on a flattened, minimalist design. Compared with traditional four-layer U-shaped networks, it has a simplified two-layer structure. The Super Convolution Block (SC-Block) extracts features through five parallel branches to compensate for the insufficient semantic feature extraction of the shallow architecture. The Spatial Convolution Path (SC-Path), Feature Enhanced Downsample (FED) and Feature Resolution Upsample (FRU) facilitate the transfer of critical semantic information between encoding and decoding and across layers.
+This repository is the official PyTorch implementation of SSCU-Net (Shallow Super Convolution U-shaped Net), a lightweight network for medical image segmentation built on a flattened, minimalist design. Compared with traditional four-layer U-shaped networks, SSCU-Net has a simplified two-layer structure.
 
 The repository provides the model definitions of SSCU-Net and of the networks compared in the experiments of the paper. Training code is not included.
 
-## Architecture
+## Method
 
 ![SSCU-Net architecture](https://github.com/YF-W/SSCU-Net/assets/66008255/365b318b-89f4-4c65-82fe-9e09b64b2d95)
 
-## Key Components
+The Super Convolution Block (SC-Block) extracts features through five parallel branches to compensate for the insufficient semantic feature extraction of the shallow architecture. The Spatial Convolution Path (SC-Path), Feature Enhanced Downsample (FED) and Feature Resolution Upsample (FRU) facilitate the transfer of critical semantic information between encoding and decoding and across layers.
 
-| Paper | File | Class |
+| Paper | File | Code |
 | --- | --- | --- |
-| SC-Block | `Module/SuperConvBlock.py` | `SuperConvBlock` |
-| SC-Path | `Module/DirectionalConvPath.py` | `DirectionalConvPath` |
-| FED | `Module/DownSample.py` | `DownSample` |
-| FRU | `Module/UpSample.py` | `UpSample` |
-| Transition module | `Module/Transition.py` | `Transition` |
+| SSCU-Net | `SSCU-Net/SSCU_Net.py` | `SSCUNET` |
+| SC-Block | `SSCU-Net/Module/SuperConvBlock.py` | `SuperConvBlock` |
+| SC-Path | `SSCU-Net/Module/DirectionalConvPath.py` | `DirectionalConvPath` |
+| FED | `SSCU-Net/Module/DownSample.py` | `DownSample` |
+| FRU | `SSCU-Net/Module/UpSample.py` | `UpSample` |
+| Transition module | `SSCU-Net/Module/Transition.py` | `Transition` |
 
 `ConvBlock.py` provides the standard, dilated and depthwise separable convolution units of the SC-Block and SC-Path. `DirectionalConvLayer.py` and `DirectionalConvBlock.py` implement the vertical and horizontal spatial convolutions of the SC-Path.
 
 ## Experiment Models
 
-The `Ablation Model/` directory holds the networks compared in Sect. 4.3 and Sect. 5.2 of the paper. Each of its two directories carries its own `Module/` copy.
-
 ### Depth Ablation
 
-| Network | Paper | File |
-| --- | --- | --- |
-| SSCU-Net-1-layer | Sect. 4.3.1 | `SSCU_Net_1layer.py` |
-| SSCU-Net-2-layer | Sect. 4.3.1 | `SSCU_Net_2layer.py` |
-| SSCU-Net-3-layer | Sect. 4.3.1 | `SSCU_Net_3layer.py` |
-| SSCU-Net-4-layer | Sect. 4.3.1 | `SSCU_Net_4layer.py` |
+Sect. 4.3.1 of the paper compares SSCU-Net at four depths. The networks are in `Ablation Model/Depth Ablation/`, and SSCU-Net-2-layer is the same network as `SSCU-Net/SSCU_Net.py`.
 
-SSCU-Net-2-layer is the same network as `SSCU-Net/SSCU_Net.py`. The `Module/` copy in this directory adds a stride argument to `DownSample` and `UpSample`.
+| Network | File |
+| --- | --- |
+| SSCU-Net-1-layer | `SSCU_Net_1layer.py` |
+| SSCU-Net-2-layer | `SSCU_Net_2layer.py` |
+| SSCU-Net-3-layer | `SSCU_Net_3layer.py` |
+| SSCU-Net-4-layer | `SSCU_Net_4layer.py` |
 
 ### Module Ablation
 
-| Network | Paper | File |
-| --- | --- | --- |
-| Baseline | Sect. 4.3.2 | `Baseline.py` |
-| Baseline + SC-Block | Sect. 4.3.2 | `SSCU_Net_2layer_OnlyBlock.py` |
-| Baseline + SC-Path | Sect. 4.3.2 | `SSCU_Net_2layer_OnlyPath.py` |
-| Baseline + FED & FRU | Sect. 4.3.2 | `SSCU_Net_2layer_OnlySample.py` |
-| Baseline + UpwardFusionModule | Sect. 4.3.2 | `SSCU_Net_2layer_OnlyIntegration.py` |
-| U-Net + SCB | Sect. 5.2 | `U_Net_SCB.py` |
+Sect. 4.3.2 of the paper introduces each module of SSCU-Net into a two-layer baseline one at a time. The networks are in `Ablation Model/Module Ablation/`.
 
-The `Module/` copy in this directory adds the `DoubleConv` block of the baseline.
+| Network | File |
+| --- | --- |
+| Baseline | `Baseline.py` |
+| Baseline + SC-Block | `SSCU_Net_2layer_OnlyBlock.py` |
+| Baseline + SC-Path | `SSCU_Net_2layer_OnlyPath.py` |
+| Baseline + FED & FRU | `SSCU_Net_2layer_OnlySample.py` |
+| Baseline + UpwardFusionModule | `SSCU_Net_2layer_OnlyIntegration.py` |
+
+### Portability
+
+Sect. 5.2 of the paper replaces the dual convolution modules of U-Net with SC-Blocks. The network is in `Ablation Model/Module Ablation/`.
+
+| Network | File |
+| --- | --- |
+| U-Net + SCB | `U_Net_SCB.py` |
 
 ## Repository Structure
 
@@ -96,7 +106,13 @@ SSCU-Net/
         └── Module/
 ```
 
-## Model Usage
+Each experiment directory carries its own `Module/` copy. The copy for the depth ablation adds a stride argument to `DownSample` and `UpSample`, and the copy for the module ablation adds the `DoubleConv` block of the baseline.
+
+## Requirements
+
+The experiments in the paper used Python 3.9.13, PyTorch 1.13.0 and CUDA 11.7. `U_Net_SCB.py` also uses torchvision.
+
+## Usage
 
 Run from the `SSCU-Net/` directory:
 
@@ -112,13 +128,17 @@ model = SSCUNET(
 
 The experiment models are imported the same way from their own directories. The depth ablation files expose `SSCUNET`, the module ablation files expose `NET`, and `U_Net_SCB.py` exposes `UNET`.
 
-## Environment
+## Experimental Settings
 
-The experiments in the paper used Python 3.9.13, PyTorch 1.13.0 and CUDA 11.7. `U_Net_SCB.py` also uses torchvision.
+The paper evaluates SSCU-Net on five public datasets: the Kaggle skin lesion dataset, the seborrheic keratosis subset of ISIC 2017, CVC-ClinicDB from MICCAI 2015, the 2018 Data Science Bowl, and DRIVE. All models are trained with five-fold cross-validation for 100 epochs per fold. Images are resized to 224 x 224, and training uses a batch size of 4, Adam with an initial learning rate of 1e-4, ReduceLROnPlateau, BCEWithLogitsLoss, automatic mixed precision, and mirroring and rotation augmentation.
+
+## License
+
+This project is available under the [MIT License](LICENSE).
 
 ## Citation
 
-Y. Wang, Y. Xu, X. Yu, and R. Feng, “Flattened and simplified SSCU-Net: exploring the convolution potential for medical image segmentation,” *The Journal of Supercomputing*, vol. 80, no. 16, pp. 23471–23518, 2024.
+If you use this code, please cite:
 
 ```bibtex
 @article{wang2024sscu,
@@ -132,7 +152,3 @@ Y. Wang, Y. Xu, X. Yu, and R. Feng, “Flattened and simplified SSCU-Net: explor
   doi     = {10.1007/s11227-024-06357-6}
 }
 ```
-
-## License
-
-This project is available under the [MIT License](LICENSE).
